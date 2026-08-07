@@ -37,6 +37,8 @@ the important ones.
 
 2. Who sends you referrals? Roughly what share comes from each?
 
+
+
 3. From first contact to "yes, come in," how long does it take? How long should it take?
 
 4. What has to be true for someone to qualify? List every check, even obvious ones.
@@ -140,19 +142,35 @@ For each check, copy this block and fill it in:
 33. Which site or system — the national one at nsopw.gov, a specific state registry, a
     paid background service, or several?
 
+nsopw.gov, Kari uses a different one but it's weird ie not user friendly 
+
 34. Do you check one state or several? How do you decide which?
+
+All
 
 35. What do you search by, and what do you do about common names or no exact match?
 
+first name, last name, look up, then by age, then DoB
+
 36. What do you do with the result — screenshot, print to PDF, type a note?
+
+print to pdf
 
 37. Does a hit always disqualify, or does it depend on the offense and how long ago?
 
+always disqualified 
+
 38. Who decides the gray cases?
+
+liasons
 
 39. Does anyone re-run this later, or is it once at admission?
 
+once at admission 
+
 40. Are there other registries or watchlists you check alongside it?
+
+no, 
 
 ---
 
