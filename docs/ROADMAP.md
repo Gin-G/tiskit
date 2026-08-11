@@ -1,6 +1,6 @@
 # tiskit — objectives and roadmap
 
-Status: draft, updated 2026-07-28.
+Status: draft, updated 2026-08-11.
 
 ## Two deployment targets, opposite rules
 
@@ -61,8 +61,14 @@ specific form or checklist without a human retyping it.
 The existing analyzer (`POST /api/templates/analyze`) is the template-ingestion step: its
 output — name, type, page, rect per field — is exactly what a filler needs.
 
+The current bet on *which* form: the payer's level-of-care authorization questionnaire and
+the concurrent reviews that follow it. Highest repetition, most retyping, and the place
+Part 2 bites hardest. See "The incumbent" below for why Flax probably does not cover it.
+
 ## Findings so far
 
+- **Her company adopted Flax Health, and she reports it is missing a lot.** The most
+  consequential finding to date; it gets its own section below.
 - **T1 passed.** Her VPN'd work machine reaches `tiskit.nickknows.net` and can upload.
   Nothing is blocked. This unblocks the entire browser-side design.
 - **She uses Availity and Optum** — both multi-payer aggregators, not single insurers.
@@ -72,10 +78,12 @@ output — name, type, page, rect per field — is exactly what a filler needs.
   system and file shares. Low-stakes now that scraping is retired, but it means the
   original constraint was never as tight as it appeared.
 - **A PDF failed to analyze.** Root cause not yet confirmed; see Phase 0.
-- **Unknown and important: what the internal admissions system is.** A behavioral health
-  EHR (Kipu, BestNotes, Alleva, Sunwave, Ritten), a CRM, or spreadsheets. This is either
-  the biggest integration target or the biggest competitor, and the follow-up question is
-  sharper than the first: *why is it not already doing this?*
+- **Partly answered: what the internal admissions system is.** Flax is now one layer of it.
+  But Flax is not a system of record, and whatever sits underneath — a behavioral health
+  EHR (Kipu, BestNotes, Alleva, Sunwave, Ritten), a CRM, or spreadsheets — is still
+  unidentified and still either the biggest integration target or the biggest competitor.
+  The follow-up question is unchanged and still sharper than the first: *why is it not
+  already doing this?*
 
 ### What that means for "central connector"
 
@@ -120,6 +128,76 @@ The failure modes are the usual ones and they are worth confirming: concurrent e
 overwriting each other, no history, no validation, no access control over what may be
 Part 2 data sitting in a spreadsheet, and a formula nobody but one person understands.
 
+## The incumbent — Flax Health
+
+Her company has adopted **Flax Health** (flax.ai) and she reports it is missing a lot. That
+one sentence is worth more than most of the discovery document: a tool people already
+complain about is a specification, and the complaints are about software rather than
+patients, so they carry no PHI and can be collected without any compliance friction.
+
+**Flax is a skilled-nursing product.** Founded 2025, Salt Lake City, $3.5M pre-seed in
+September 2025. Three modules, per their own site:
+
+| Module | What they claim |
+|---|---|
+| Admissions | Summarizes referrals and assesses them against your criteria |
+| Intake | Populates the **MDS** form from the referral |
+| Billing | Auto-generates appeals using evidence from clinical notes |
+
+Named integrations are MatrixCare and one other post-acute EHR. Nothing on the site mentions
+ASAM, addiction treatment, behavioral health, or 42 CFR Part 2. The MDS is a CMS-mandated
+nursing home assessment instrument — it does not exist in SUD treatment.
+
+So the working explanation for "missing a lot" is **category mismatch, not immaturity**: an
+SUD admissions hub running an adjacent-vertical tool, where the gaps are systematic rather
+than incidental. Discovery question 83 tests it directly — was Flax bought for a nursing or
+post-acute line and rolled out company-wide, or for her hub specifically?
+
+Caveats: their `/admissions` page 404s, so the above is homepage copy plus press coverage —
+marketing, not documentation. And a company this young may be moving into behavioral health
+without having said so publicly.
+
+### Why this is good news
+
+- **The market is validated by someone other than us.** Investors funded the premise that
+  admissions paperwork automation is a real problem people pay to solve.
+- **Hypothesis 1 has external support.** Flax's Intake module pre-populates forms from
+  existing patient data — the last-mile hypothesis, built and sold by a team that did
+  diligence before building it.
+- **The behavioral health vertical is unoccupied by them.** And the compliance surface that
+  makes it unattractive to a generalist — Part 2 — is already a first-class constraint here.
+- **Budget exists.** Previously unknown, now demonstrated: the company buys tools for this.
+
+### Positioning: complement, do not replace
+
+Flax is installed, presumably under BAA, and already wired to whatever referral portals they
+use. Displacing it means winning a procurement fight against an incumbent; filling a gap
+beside it does not. Everything below assumes the complement posture until the gap list says
+otherwise.
+
+Note the **direction** of Flax's admissions module: a referral arrives and is assessed
+against the facility's criteria. That is inbound screening. A level-of-care prior
+authorization runs the opposite way — the facility justifying medical necessity outward to a
+payer, on that payer's form, repeated at each concurrent review. Different direction,
+different document, plausibly untouched. That asymmetry is the current bet; discovery
+questions 96 and 97 confirm or kill it.
+
+### Two questions that carry the weight
+
+- **Q102 — did the shared spreadsheet survive Flax?** A team that keeps its bible after
+  buying the software meant to replace it is pointing straight at the gap. This settles the
+  last-mile / coordination fork better than anything else available, because it is answered
+  by what already happened rather than by introspection.
+- **Q95 — has Flax promised these features?** Do not build what a funded team ships next
+  quarter.
+
+### New constraint
+
+Flax holds real records under the employer's BAA. **Nothing is exported from Flax into
+anything personally controlled** — not to the home instance, not onto a laptop, not into a
+test fixture. That is precisely the disclosure the two-target rule exists to prevent, made
+worse by Part 2. Blank forms and synthetic data only.
+
 ## Working hypotheses
 
 Stated so the discovery answers can settle them.
@@ -139,12 +217,31 @@ Stated so the discovery answers can settle them.
    evidence for this one.** If its rows turn out to track pipeline rather than patient
    data, this is the answer, and the product is a workflow tool rather than a form filler.
 
-Hypothesis 3 has moved ahead of 1. Question 15 ("what does one row represent") largely
-decides it: a row per referral means coordination, a row per form or task means last mile.
+Hypothesis 3 moved ahead of 1 on the strength of the spreadsheet. Flax now pulls in both
+directions at once: a funded team bet on hypothesis 1 hard enough to build and sell it, but
+if the spreadsheet is still open next to Flax every day, hypothesis 3 is exactly what Flax
+failed to absorb.
+
+Two questions decide it between them. Question 15 ("what does one row represent") — a row
+per referral means coordination, a row per form or task means last mile. And question 102
+("did the spreadsheet survive Flax"), which is the sharper of the two.
 
 ## Phase 0 — Now
 
+Flax reordered this list. The gap list may re-order everything below it in turn, so it goes
+first — and it is free of PHI, so there is no compliance reason to wait on it.
+
 - [x] **T1 — Reachability.** Passed; not blocked on the VPN.
+- [x] **Identify the incumbent.** Flax Health, skilled-nursing focused. See above.
+- [ ] **Get the Flax gap list** (Part 11, question 92). Worst first, in her own words.
+- [ ] **Q102 — did the spreadsheet survive Flax?** The sharpest single question available.
+- [ ] **Q96 / Q97 — does Flax touch payer questionnaires or prior auth at all?** Confirms or
+      kills the level-of-care wedge before any of Phase 3 is built around it.
+- [ ] **Q95 — has Flax promised the missing features?** Do not build what is already coming.
+- [ ] **Q83 — was Flax bought for a nursing line?** Tests the category-mismatch explanation.
+- [ ] **Q103–Q106 — export, API, copy-paste.** Decides complement-with-integration versus
+      standalone at the form layer. Their site advertises no API, so assume standalone.
+- [ ] **Pick the wedge** from the gap list once it lands, rather than from this document.
 - [ ] **Fix the failing PDF.** Likely an empty-owner-password PDF: `analyze_pdf_template`
       raises on `reader.is_encrypted` before attempting `reader.decrypt("")`. Payers
       secure forms this way constantly — permissions-restricted but openable with no
@@ -152,10 +249,12 @@ decides it: a row per referral means coordination, a row per form or task means 
       to confirm. Second candidate is XFA, already detected but not enumerable.
 - [ ] **Collect blank forms.** Blank payer forms contain no PHI and can be shared freely.
       A folder of them is the test corpus and costs nothing to assemble.
-- [ ] **Run discovery** (`docs/DISCOVERY.md`), especially Part 5b: if Availity already
-      hands her the data, the last-mile hypothesis is confirmed.
+- [ ] **Run the rest of discovery** — Parts 1, 2, 5 and 8, after Part 11. Part 5b still
+      matters: if Availity already hands her the data, the last-mile hypothesis is confirmed.
 - [ ] **Form inventory.** Five forms means the mapping editor can be crude; fifty means it
       has to be good.
+- [ ] **Employer sign-off** before any real workflow touches tiskit, now that a BAA'd vendor
+      holds the same records. Ask the policy owner, not a manager.
 
 ## Phase 1 — Template library (server, zero PHI)
 
@@ -257,14 +356,19 @@ Notes:
 
 ## Open questions
 
-1. Why is she still retyping when Availity and Optum both aggregate payers? (Discovery
-   Part 6, question 8 — the single most important answer in the document.)
-2. What is the internal admissions system, and why is it not already doing this?
-3. What did the failing PDF actually say? Determines whether Phase 0 is a five-line fix.
-4. How many facilities, in how many states? State-by-state screening rules are either the
+1. **What is actually missing from Flax?** Now the first question in the document.
+   (Part 11, question 92.)
+2. Why is she still retyping with Availity, Optum, *and* now Flax in the building? Three
+   tools that each move data around, and the typing survived all of them. (Question 69.)
+3. Will Flax's own roadmap close the gap before anything here ships? (Question 95.)
+4. What does Flax sit on top of — which EHR or CRM is the actual system of record, and why
+   is *it* not already doing this?
+5. What did the failing PDF actually say? Determines whether the fix is five lines.
+6. How many facilities, in how many states? State-by-state screening rules are either the
    hardest part of the problem or the moat.
-5. Is the real bottleneck transcription, retrieval, or **coordination** — knowing which
-   facility has a bed and what stage each referral is at? If her personal spreadsheets
-   track pipeline rather than patient data, it is coordination, and that changes the
-   product substantially. (Discovery Part 5, question 5 is the tell.)
-6. Does her employer have a policy on browser-local storage of PHI?
+7. Is the real bottleneck transcription, retrieval, or **coordination** — knowing which
+   facility has a bed and what stage each referral is at? If the spreadsheet outlived Flax,
+   it is coordination, and that changes the product substantially. (Questions 15 and 102.)
+8. Does her employer have a policy on browser-local storage of PHI?
+9. Does her employer restrict buying software from an employee's family? Cheap to check
+   now, expensive to discover after the product track is underway.

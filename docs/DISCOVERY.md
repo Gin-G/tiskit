@@ -2,9 +2,9 @@
 
 Answer what you can, skip what does not apply, and add anything we did not think to ask.
 
-You do not need to do this in one sitting. Part 1 alone is worth more than the rest.
-Parts 2 through 6 are worksheets — best filled in while you are working rather than
-from memory.
+You do not need to do this in one sitting. **Start with Part 11 (Flax) and Part 1** —
+between them they are worth more than everything else here. Parts 2 through 6 are
+worksheets, best filled in while you are working rather than from memory.
 
 ---
 
@@ -352,3 +352,89 @@ For Nick to find out, from her or from whoever would know.
 81. Would a smaller operator with three facilities have this problem worse or better?
 
 82. What do you think the answer looks like?
+
+---
+
+## Part 11 — Flax
+
+**This part is now the most valuable one in the document.** Question 79 asked whether
+anyone was already paying for a tool. Events answered it: the company is using Flax.
+
+A tool people are already complaining about is a better specification than any
+questionnaire, and complaints contain no patient information — they are about the
+software, so they are safe to write down in as much detail as you like.
+
+One thing worth knowing before you answer: Flax Health sells to **skilled nursing
+facilities**. Their own site describes three modules — Admissions, Intake, and Billing —
+and the Intake one fills out the MDS, which is a nursing-home assessment form. Nothing on
+their site mentions addiction treatment, ASAM, or 42 CFR Part 2. So some of what is
+"missing" may never have been built for your kind of facility at all. Questions 83 and 84
+are checking that.
+
+### What it is and how it got there
+
+83. Does your company run skilled nursing or post-acute facilities as well as the recovery
+    facilities — and was Flax bought for that side of the business, or for yours?
+
+84. Does Flax itself claim to support addiction treatment or behavioral health, or does it
+    look like a nursing-home product you are making do with?
+
+85. Who bought it, when, and is it fully rolled out or still in a trial or pilot?
+
+86. Is it used company-wide, only at your admissions hub, or only at some facilities?
+
+87. What was it supposed to do for you, and who told you that?
+
+### What it actually does
+
+88. Walk through what Flax does for you in a normal day, from the first thing you touch it
+    for to the last.
+
+89. Which parts of your job does it touch at all, and which parts does it not touch?
+
+90. What does it do genuinely well? (Just as important — no point rebuilding that.)
+
+91. Where does it get its information from? Does it connect to other systems, or does
+    someone type into it?
+
+### The gaps
+
+92. **List what is missing, worst first.** As many as you can think of, in whatever words
+    you would use to complain about it.
+
+93. For each gap: when Flax cannot do it, what do you do instead — retype it, use a
+    spreadsheet, go to another system, do it on paper?
+
+94. Which gap costs you the most time per week? Which one causes the most mistakes?
+
+95. Has anyone asked Flax to add these? What did they say, and did anything ship?
+
+### The specific things we care about
+
+96. Does Flax touch insurance at all — eligibility, benefits, prior authorization,
+    concurrent or continued-stay review?
+
+97. Does it fill out any payer forms or questionnaires for you? Which ones, and how well?
+
+98. Does it know anything about ASAM levels of care?
+
+99. Does it do anything about 42 CFR Part 2 consent?
+
+100. Does it do the sex offender registry check, or any exclusion screening?
+
+101. Does it track which facilities have open beds?
+
+102. **Did Flax replace the shared spreadsheet, or are you still keeping the spreadsheet
+     alongside it?** If the spreadsheet survived, what is in it that Flax cannot hold?
+
+### Getting data in and out
+
+103. Can you get information out of it — an export, a download, a report, a print button?
+     What formats?
+
+104. Can you copy and paste out of it, or does it fight you?
+
+105. Does it have an API, or has anyone mentioned integrating it with anything?
+
+106. When you finish something in Flax, does the information have to be re-entered
+     anywhere else? Where?
