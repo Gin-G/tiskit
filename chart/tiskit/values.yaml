@@ -8,7 +8,7 @@ fullnameOverride: ""
 
 image:
   repository: "ncging/tiskit"
-  tag: "sha-91860f09b57c"
+  tag: "sha-2168d6bc4910"
   pullPolicy: IfNotPresent
 
 imagePullSecrets: []
