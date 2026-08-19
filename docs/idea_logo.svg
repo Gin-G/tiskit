@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a6ddd"/>
+      <stop offset="0.55" stop-color="#2451b2"/>
+      <stop offset="1" stop-color="#132c70"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.24" cy="0.14" r="0.8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd36b"/>
+      <stop offset="1" stop-color="#f2a93b"/>
+    </linearGradient>
+    <filter id="lift" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="16"/>
+      <feOffset dy="14" result="sh"/>
+      <feComponentTransfer in="sh" result="shade">
+        <feFuncA type="linear" slope="0.38"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="shade"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+
+  <g filter="url(#lift)">
+    <rect x="152" y="92" width="248" height="328" rx="34" fill="#f5f7fc"/>
+  </g>
+
+  <!-- three field slots on the same rhythm; the top one is the one that got filled -->
+  <rect x="188" y="150" width="172" height="46" rx="23" fill="#c2cde3"/>
+  <rect x="188" y="234" width="172" height="46" rx="23" fill="#c2cde3"/>
+  <rect x="188" y="318" width="112" height="46" rx="23" fill="#c2cde3"/>
+
+  <!-- the last mile: the answer arrives from off the page and lands in the field -->
+  <rect x="44" y="150" width="300" height="46" rx="23" fill="url(#gold)"/>
+</svg>
