@@ -76,7 +76,7 @@ ingress:
     # The DNS A-record target. Matches the pattern of the rest of this cluster's
     # ingresses, which point external-dns at the port-forward / tunnel IP rather
     # than at the Traefik LoadBalancer service.
-    target: "8.44.158.127"
+    target: "75c20a42-2dd1-4297-8a51-3aefbcb3f004.cfargotunnel.com"
     ttl: "120"
   # Additional annotations merged into the Ingress object.
   annotations: {}
